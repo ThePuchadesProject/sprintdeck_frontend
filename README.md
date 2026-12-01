@@ -21,7 +21,7 @@ This repository contains the **frontend web client** built with React and TypeSc
 - **Vite** — Fast build tool and development server
 - **Tailwind CSS** — Utility-first CSS framework for styling
 - **React Router DOM** — Client-side routing and nested layouts
-- **TanStack Query (React Query)** — Server state management and asynchronous mutations
+- **TanStack Query (React Query + DevTools)** — Server state management, caching, and asynchronous mutations
 - **React Hook Form** — Form state management and input validation
 - **Zod** — Schema definition and TypeScript type inference
 - **Axios** — HTTP client for communicating with the REST API
@@ -37,8 +37,8 @@ This repository contains the **frontend web client** built with React and TypeSc
 - [x] Toast notifications with React-Toastify and programmatic redirect after creating a project
 - [x] TanStack Query setup (`QueryClientProvider`), `useMutation` for project creation, and Axios error handling (`isAxiosError`)
 - [x] Fetching and listing projects in `DashboardView` with `useQuery`, Zod response schema, and Headless UI action menu
-- [ ] React Query DevTools and full Project CRUD views (edit and delete)
-- [ ] Interactive modals for task management
+- [x] React Query DevTools and full Project CRUD views (edit form, cache invalidation, and delete)
+- [ ] Project details view and interactive modals for task management
 - [ ] User authentication flows (login, registration, account confirmation, and password recovery)
 - [ ] Team collaboration views, role-based UI permissions, task notes, and change history
 - [ ] User profile settings and interactive Drag & Drop board
@@ -84,7 +84,7 @@ Este repositorio contiene el **cliente web (frontend)** desarrollado con React y
 - **Vite** — Empaquetador y servidor de desarrollo rápido
 - **Tailwind CSS** — Framework CSS de utilidades para el diseño
 - **React Router DOM** — Enrutamiento en el cliente y layouts anidados
-- **TanStack Query (React Query)** — Gestión del estado del servidor y mutaciones asíncronas
+- **TanStack Query (React Query + DevTools)** — Gestión del estado del servidor, caché y mutaciones asíncronas
 - **React Hook Form** — Gestión y validación de formularios
 - **Zod** — Definición de esquemas e inferencia de tipos TypeScript
 - **Axios** — Cliente HTTP para las peticiones a la API REST
@@ -100,8 +100,8 @@ Este repositorio contiene el **cliente web (frontend)** desarrollado con React y
 - [x] Notificaciones toast con React-Toastify y redirección al crear un proyecto
 - [x] Configuración de TanStack Query (`QueryClientProvider`), `useMutation` para crear proyectos y manejo de errores con `isAxiosError`
 - [x] Obtención y listado de proyectos en `DashboardView` con `useQuery`, esquema de respuesta con Zod y menú de acciones con Headless UI
-- [ ] React Query DevTools y vistas para el CRUD completo de proyectos (editar y eliminar)
-- [ ] Modales interactivos para la gestión de tareas
+- [x] React Query DevTools y vistas para el CRUD completo de proyectos (edición, invalidación de caché y eliminación)
+- [ ] Vista de detalle de proyecto y modales interactivos para la gestión de tareas
 - [ ] Flujos de autenticación de usuarios (inicio de sesión, registro, confirmación de cuenta y recuperación de contraseña)
 - [ ] Vistas de gestión de equipos, permisos en interfaz según el rol, notas en tareas e historial de cambios
 - [ ] Ajustes de perfil de usuario y tablero interactivo con Drag & Drop

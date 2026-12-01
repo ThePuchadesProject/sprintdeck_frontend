@@ -36,8 +36,9 @@ This repository contains the **frontend web client** built with React and TypeSc
 - [x] Zod project schemas (`Project`, `ProjectFormData`), Axios client with environment variables, and `ProjectAPI.createProject`
 - [x] Toast notifications with React-Toastify and programmatic redirect after creating a project
 - [x] TanStack Query setup (`QueryClientProvider`), `useMutation` for project creation, and Axios error handling (`isAxiosError`)
-- [ ] Fetching and listing projects in `DashboardView` with `useQuery` and React Query DevTools
-- [ ] Full Project CRUD views and interactive modals for task management
+- [x] Fetching and listing projects in `DashboardView` with `useQuery`, Zod response schema, and Headless UI action menu
+- [ ] React Query DevTools and full Project CRUD views (edit and delete)
+- [ ] Interactive modals for task management
 - [ ] User authentication flows (login, registration, account confirmation, and password recovery)
 - [ ] Team collaboration views, role-based UI permissions, task notes, and change history
 - [ ] User profile settings and interactive Drag & Drop board
@@ -98,8 +99,9 @@ Este repositorio contiene el **cliente web (frontend)** desarrollado con React y
 - [x] Esquemas de proyecto con Zod (`Project`, `ProjectFormData`), cliente Axios con variables de entorno y `ProjectAPI.createProject`
 - [x] Notificaciones toast con React-Toastify y redirección al crear un proyecto
 - [x] Configuración de TanStack Query (`QueryClientProvider`), `useMutation` para crear proyectos y manejo de errores con `isAxiosError`
-- [ ] Obtención y listado de proyectos en `DashboardView` con `useQuery` y React Query DevTools
-- [ ] Vistas para el CRUD completo de proyectos y modales interactivos para las tareas
+- [x] Obtención y listado de proyectos en `DashboardView` con `useQuery`, esquema de respuesta con Zod y menú de acciones con Headless UI
+- [ ] React Query DevTools y vistas para el CRUD completo de proyectos (editar y eliminar)
+- [ ] Modales interactivos para la gestión de tareas
 - [ ] Flujos de autenticación de usuarios (inicio de sesión, registro, confirmación de cuenta y recuperación de contraseña)
 - [ ] Vistas de gestión de equipos, permisos en interfaz según el rol, notas en tareas e historial de cambios
 - [ ] Ajustes de perfil de usuario y tablero interactivo con Drag & Drop

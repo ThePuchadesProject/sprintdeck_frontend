@@ -38,7 +38,8 @@ This repository contains the **frontend web client** built with React and TypeSc
 - [x] TanStack Query setup (`QueryClientProvider`), `useMutation` for project creation, and Axios error handling (`isAxiosError`)
 - [x] Fetching and listing projects in `DashboardView` with `useQuery`, Zod response schema, and Headless UI action menu
 - [x] React Query DevTools and full Project CRUD views (edit form, cache invalidation, and delete)
-- [ ] Project details view and interactive modals for task management
+- [x] Project details view (`ProjectDetailsView`), URL-driven `AddTaskModal`, validated `TaskForm`, and Zod task schemas
+- [ ] Task API integration, status columns list, and modals to view, edit, and delete tasks
 - [ ] User authentication flows (login, registration, account confirmation, and password recovery)
 - [ ] Team collaboration views, role-based UI permissions, task notes, and change history
 - [ ] User profile settings and interactive Drag & Drop board
@@ -101,7 +102,8 @@ Este repositorio contiene el **cliente web (frontend)** desarrollado con React y
 - [x] Configuración de TanStack Query (`QueryClientProvider`), `useMutation` para crear proyectos y manejo de errores con `isAxiosError`
 - [x] Obtención y listado de proyectos en `DashboardView` con `useQuery`, esquema de respuesta con Zod y menú de acciones con Headless UI
 - [x] React Query DevTools y vistas para el CRUD completo de proyectos (edición, invalidación de caché y eliminación)
-- [ ] Vista de detalle de proyecto y modales interactivos para la gestión de tareas
+- [x] Vista de detalle de proyecto (`ProjectDetailsView`), modal controlado por URL (`AddTaskModal`), formulario validado (`TaskForm`) y esquemas de tarea con Zod
+- [ ] Integración con `TaskAPI`, listado de tareas por columnas de estado y modales para ver, editar y eliminar tareas
 - [ ] Flujos de autenticación de usuarios (inicio de sesión, registro, confirmación de cuenta y recuperación de contraseña)
 - [ ] Vistas de gestión de equipos, permisos en interfaz según el rol, notas en tareas e historial de cambios
 - [ ] Ajustes de perfil de usuario y tablero interactivo con Drag & Drop

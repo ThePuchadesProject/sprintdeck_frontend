@@ -40,7 +40,8 @@ This repository contains the **frontend web client** built with React and TypeSc
 - [x] React Query DevTools and full Project CRUD views (edit form, cache invalidation, and delete)
 - [x] Project details view (`ProjectDetailsView`), URL-driven `AddTaskModal`, validated `TaskForm`, and Zod task schemas
 - [x] Task creation mutation (`TaskAPI.createTask`) and responsive `TaskList` / `TaskCard` grouped by status columns
-- [ ] Modals to view, edit, delete, and update task status
+- [x] Task editing (`EditTaskData`, `EditTaskModal`) and task deletion (`deleteTask`) with React Query cache invalidation
+- [ ] Task details modal and task status updates
 - [ ] User authentication flows (login, registration, account confirmation, and password recovery)
 - [ ] Team collaboration views, role-based UI permissions, task notes, and change history
 - [ ] User profile settings and interactive Drag & Drop board
@@ -105,7 +106,8 @@ Este repositorio contiene el **cliente web (frontend)** desarrollado con React y
 - [x] React Query DevTools y vistas para el CRUD completo de proyectos (edición, invalidación de caché y eliminación)
 - [x] Vista de detalle de proyecto (`ProjectDetailsView`), modal controlado por URL (`AddTaskModal`), formulario validado (`TaskForm`) y esquemas de tarea con Zod
 - [x] Mutación para crear tareas (`TaskAPI.createTask`) y componentes responsive `TaskList` / `TaskCard` agrupados por columnas de estado
-- [ ] Modales para ver, editar, eliminar y cambiar el estado de las tareas
+- [x] Edición de tareas (`EditTaskData`, `EditTaskModal`) y eliminación (`deleteTask`) con invalidación de caché en React Query
+- [ ] Modal de detalle de tarea y actualización de estado
 - [ ] Flujos de autenticación de usuarios (inicio de sesión, registro, confirmación de cuenta y recuperación de contraseña)
 - [ ] Vistas de gestión de equipos, permisos en interfaz según el rol, notas en tareas e historial de cambios
 - [ ] Ajustes de perfil de usuario y tablero interactivo con Drag & Drop

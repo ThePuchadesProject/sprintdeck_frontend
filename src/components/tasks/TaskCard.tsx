@@ -1,4 +1,4 @@
-import type { Task } from "@/types/index";
+import { Fragment } from "react/jsx-runtime";
 import {
   Menu,
   MenuButton,
@@ -7,13 +7,33 @@ import {
   Transition,
 } from "@headlessui/react";
 import { EllipsisVerticalIcon } from "@heroicons/react/20/solid";
-import { Fragment } from "react/jsx-runtime";
+import { useNavigate, useParams } from "react-router-dom";
+import type { Task } from "@/types/index";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { deleteTask } from "@/api/TaskAPI";
+import { toast } from "react-toastify";
 
 type TaskCardProps = {
   task: Task;
 };
 
 export default function TaskCard({ task }: TaskCardProps) {
+  const navigate = useNavigate();
+  const params = useParams();
+  const projectId = params.projectId!;
+  const queryClient = useQueryClient();
+
+  const { mutate } = useMutation({
+    mutationFn: deleteTask,
+    onError: (error) => {
+      toast.error(error.message);
+    },
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ["project", projectId] });
+      toast.success(data);
+    },
+  });
+
   return (
     <li className="p-4 sm:p-5 bg-white border border-slate-300 flex justify-between items-start gap-3">
       <div className="min-w-0 flex-1 flex flex-col gap-y-3 sm:gap-y-4">
@@ -58,6 +78,9 @@ export default function TaskCard({ task }: TaskCardProps) {
                 <button
                   type="button"
                   className="block w-full text-left px-3 py-1.5 text-sm leading-6 text-gray-900 hover:bg-gray-50 cursor-pointer"
+                  onClick={() =>
+                    navigate(location.pathname + `?editTask=${task._id}`)
+                  }
                 >
                   Edit Task
                 </button>
@@ -67,6 +90,7 @@ export default function TaskCard({ task }: TaskCardProps) {
                 <button
                   type="button"
                   className="block w-full text-left px-3 py-1.5 text-sm leading-6 text-red-500 hover:bg-gray-50 cursor-pointer"
+                  onClick={() => mutate({ projectId, taskId: task._id })}
                 >
                   Delete Task
                 </button>

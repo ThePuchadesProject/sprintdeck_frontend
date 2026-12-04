@@ -1,5 +1,6 @@
 import type { Task } from "@/types/index";
 import TaskCard from "./TaskCard";
+import { statusTranslations } from "@/locales/en";
 
 type TaskListProps = {
   tasks: Task[];
@@ -23,14 +24,6 @@ const statusStyles: { [key: string]: string } = {
   inProgress: "border-t-blue-500",
   underReview: "border-t-amber-500",
   completed: "border-t-emerald-500",
-};
-
-const statusTranslations: { [key: string]: string } = {
-  pending: "Pending",
-  onHold: "On Hold",
-  inProgress: "In Progress",
-  underReview: "Under Review",
-  completed: "Completed",
 };
 
 export default function TaskList({ tasks }: TaskListProps) {

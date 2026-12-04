@@ -1,6 +1,11 @@
 import api from "@/lib/axios";
 import { isAxiosError } from "axios";
-import { type Project, type Task, type TaskFormData } from "@/types/index";
+import {
+  taskSchema,
+  type Project,
+  type Task,
+  type TaskFormData,
+} from "@/types/index";
 
 type TaskAPI = {
   formData: TaskFormData;
@@ -29,7 +34,10 @@ export async function getTaskById({
   try {
     const url = `/projects/${projectId}/tasks/${taskId}`;
     const { data } = await api.get(url);
-    return data;
+    const response = taskSchema.safeParse(data);
+    if (response.success) {
+      return response.data;
+    }
   } catch (error) {
     if (isAxiosError(error) && error.response) {
       throw new Error(error.response.data.error);

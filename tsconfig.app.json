@@ -13,7 +13,8 @@
       "@/layouts/*": ["./src/layouts/*"],
       "@/types/*": ["./src/types/*"],
       "@/api/*": ["./src/api/*"],
-      "@/lib/*": ["./src/lib/*"]
+      "@/lib/*": ["./src/lib/*"],
+      "@/utils/*": ["./src/utils/*"]
     },
 
     /* Bundler mode */

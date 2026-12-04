@@ -41,7 +41,8 @@ This repository contains the **frontend web client** built with React and TypeSc
 - [x] Project details view (`ProjectDetailsView`), URL-driven `AddTaskModal`, validated `TaskForm`, and Zod task schemas
 - [x] Task creation mutation (`TaskAPI.createTask`) and responsive `TaskList` / `TaskCard` grouped by status columns
 - [x] Task editing (`EditTaskData`, `EditTaskModal`) and task deletion (`deleteTask`) with React Query cache invalidation
-- [ ] Task details modal and task status updates
+- [x] URL-driven task details modal (`TaskModalDetails`), Zod `taskSchema` validation, and `formatDate` date helper
+- [ ] Task status updates from the details modal
 - [ ] User authentication flows (login, registration, account confirmation, and password recovery)
 - [ ] Team collaboration views, role-based UI permissions, task notes, and change history
 - [ ] User profile settings and interactive Drag & Drop board
@@ -107,7 +108,8 @@ Este repositorio contiene el **cliente web (frontend)** desarrollado con React y
 - [x] Vista de detalle de proyecto (`ProjectDetailsView`), modal controlado por URL (`AddTaskModal`), formulario validado (`TaskForm`) y esquemas de tarea con Zod
 - [x] Mutación para crear tareas (`TaskAPI.createTask`) y componentes responsive `TaskList` / `TaskCard` agrupados por columnas de estado
 - [x] Edición de tareas (`EditTaskData`, `EditTaskModal`) y eliminación (`deleteTask`) con invalidación de caché en React Query
-- [ ] Modal de detalle de tarea y actualización de estado
+- [x] Modal de detalle de tarea controlado por URL (`TaskModalDetails`), validación con `taskSchema` y formateador de fechas (`formatDate`)
+- [ ] Actualización del estado de la tarea desde el modal de detalle
 - [ ] Flujos de autenticación de usuarios (inicio de sesión, registro, confirmación de cuenta y recuperación de contraseña)
 - [ ] Vistas de gestión de equipos, permisos en interfaz según el rol, notas en tareas e historial de cambios
 - [ ] Ajustes de perfil de usuario y tablero interactivo con Drag & Drop

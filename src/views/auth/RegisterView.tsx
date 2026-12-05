@@ -140,6 +140,13 @@ export default function RegisterView() {
         >
           Do you already have an account? Log in
         </Link>
+
+        <Link
+          to={"/auth/forgot-password"}
+          className="text-center text-gray-300 font-normal"
+        >
+          Forgot your password? Reset here
+        </Link>
       </nav>
     </>
   );

@@ -26,7 +26,7 @@ This repository contains the **frontend web client** built with React and TypeSc
 - **Zod** — Schema definition and TypeScript type inference
 - **Axios** — HTTP client for communicating with the REST API
 - **React-Toastify** — Toast notifications for user feedback
-- **Headless UI** & **Heroicons** — Accessible UI components and SVG icons
+- **Headless UI**, **Heroicons** & **Chakra UI Pin Input** — Accessible UI components, SVG icons, and 6-digit verification input
 
 ### Roadmap
 
@@ -43,7 +43,8 @@ This repository contains the **frontend web client** built with React and TypeSc
 - [x] Task editing (`EditTaskData`, `EditTaskModal`) and task deletion (`deleteTask`) with React Query cache invalidation
 - [x] URL-driven task details modal (`TaskModalDetails`), Zod `taskSchema` validation, and `formatDate` date helper
 - [x] Task status updates from `TaskModalDetails` (`updateStatus`) and shared status translations (`@/locales/en`)
-- [ ] User authentication flows (login, registration, account confirmation, and password recovery)
+- [x] Authentication layout (`AuthLayout`), `AuthAPI`, Zod auth schemas, and views for login, registration, 6-digit account confirmation, and code resend
+- [ ] Password recovery views and JWT session handling
 - [ ] Team collaboration views, role-based UI permissions, task notes, and change history
 - [ ] User profile settings and interactive Drag & Drop board
 
@@ -93,7 +94,7 @@ Este repositorio contiene el **cliente web (frontend)** desarrollado con React y
 - **Zod** — Definición de esquemas e inferencia de tipos TypeScript
 - **Axios** — Cliente HTTP para las peticiones a la API REST
 - **React-Toastify** — Notificaciones emergentes para feedback al usuario
-- **Headless UI** y **Heroicons** — Componentes de interfaz accesibles e iconos SVG
+- **Headless UI**, **Heroicons** y **Chakra UI Pin Input** — Componentes accesibles, iconos SVG y campo de verificación de 6 dígitos
 
 ### Hoja de ruta
 
@@ -110,7 +111,8 @@ Este repositorio contiene el **cliente web (frontend)** desarrollado con React y
 - [x] Edición de tareas (`EditTaskData`, `EditTaskModal`) y eliminación (`deleteTask`) con invalidación de caché en React Query
 - [x] Modal de detalle de tarea controlado por URL (`TaskModalDetails`), validación con `taskSchema` y formateador de fechas (`formatDate`)
 - [x] Actualización del estado de la tarea desde `TaskModalDetails` (`updateStatus`) y traducciones compartidas (`@/locales/en`)
-- [ ] Flujos de autenticación de usuarios (inicio de sesión, registro, confirmación de cuenta y recuperación de contraseña)
+- [x] Layout de autenticación (`AuthLayout`), `AuthAPI`, esquemas de auth con Zod y vistas de login, registro, confirmación por código de 6 dígitos y reenvío de código
+- [ ] Vistas de recuperación de contraseña y gestión de sesión con JWT
 - [ ] Vistas de gestión de equipos, permisos en interfaz según el rol, notas en tareas e historial de cambios
 - [ ] Ajustes de perfil de usuario y tablero interactivo con Drag & Drop
 

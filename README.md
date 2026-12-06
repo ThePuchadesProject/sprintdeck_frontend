@@ -45,7 +45,8 @@ This repository contains the **frontend web client** built with React and TypeSc
 - [x] Task status updates from `TaskModalDetails` (`updateStatus`) and shared status translations (`@/locales/en`)
 - [x] Authentication layout (`AuthLayout`), `AuthAPI`, Zod auth schemas, and views for login, registration, 6-digit account confirmation, and code resend
 - [x] Password recovery request (`ForgotPasswordView`) and reset views (`NewPasswordView`, `NewPasswordToken`, `NewPasswordForm`)
-- [ ] Reset token validation, password update mutation, and JWT session handling
+- [x] Reset token validation (`validateToken`) and password update mutation (`updatePasswordWithToken`)
+- [ ] JWT session handling, Axios interceptors, and protected routes
 - [ ] Team collaboration views, role-based UI permissions, task notes, and change history
 - [ ] User profile settings and interactive Drag & Drop board
 
@@ -114,7 +115,8 @@ Este repositorio contiene el **cliente web (frontend)** desarrollado con React y
 - [x] Actualización del estado de la tarea desde `TaskModalDetails` (`updateStatus`) y traducciones compartidas (`@/locales/en`)
 - [x] Layout de autenticación (`AuthLayout`), `AuthAPI`, esquemas de auth con Zod y vistas de login, registro, confirmación por código de 6 dígitos y reenvío de código
 - [x] Vista de solicitud de recuperación (`ForgotPasswordView`) y vistas de nueva contraseña (`NewPasswordView`, `NewPasswordToken`, `NewPasswordForm`)
-- [ ] Validación del token de recuperación, mutación para actualizar contraseña y gestión de sesión con JWT
+- [x] Validación del token de recuperación (`validateToken`) y mutación para actualizar contraseña (`updatePasswordWithToken`)
+- [ ] Gestión de sesión con JWT, interceptors en Axios y protección de rutas
 - [ ] Vistas de gestión de equipos, permisos en interfaz según el rol, notas en tareas e historial de cambios
 - [ ] Ajustes de perfil de usuario y tablero interactivo con Drag & Drop
 

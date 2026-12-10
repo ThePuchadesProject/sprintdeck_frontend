@@ -15,7 +15,8 @@
       "@/api/*": ["./src/api/*"],
       "@/lib/*": ["./src/lib/*"],
       "@/utils/*": ["./src/utils/*"],
-      "@/locales/*": ["./src/locales/*"]
+      "@/locales/*": ["./src/locales/*"],
+      "@/hooks/*": ["./src/hooks/*"]
     },
 
     /* Bundler mode */

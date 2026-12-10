@@ -46,8 +46,8 @@ This repository contains the **frontend web client** built with React and TypeSc
 - [x] Authentication layout (`AuthLayout`), `AuthAPI`, Zod auth schemas, and views for login, registration, 6-digit account confirmation, and code resend
 - [x] Password recovery request (`ForgotPasswordView`) and reset views (`NewPasswordView`, `NewPasswordToken`, `NewPasswordForm`)
 - [x] Reset token validation (`validateToken`) and password update mutation (`updatePasswordWithToken`)
-- [ ] JWT session handling, Axios interceptors, and protected routes
-- [ ] Team collaboration views, role-based UI permissions, task notes, and change history
+- [x] JWT session handling (`localStorage` + `useAuth` hook), Axios Bearer interceptor, and protected `AppLayout`
+- [ ] Authenticated user display in `NavMenu`, logout flow, and team collaboration views
 - [ ] User profile settings and interactive Drag & Drop board
 
 ### Local Installation
@@ -116,8 +116,8 @@ Este repositorio contiene el **cliente web (frontend)** desarrollado con React y
 - [x] Layout de autenticación (`AuthLayout`), `AuthAPI`, esquemas de auth con Zod y vistas de login, registro, confirmación por código de 6 dígitos y reenvío de código
 - [x] Vista de solicitud de recuperación (`ForgotPasswordView`) y vistas de nueva contraseña (`NewPasswordView`, `NewPasswordToken`, `NewPasswordForm`)
 - [x] Validación del token de recuperación (`validateToken`) y mutación para actualizar contraseña (`updatePasswordWithToken`)
-- [ ] Gestión de sesión con JWT, interceptors en Axios y protección de rutas
-- [ ] Vistas de gestión de equipos, permisos en interfaz según el rol, notas en tareas e historial de cambios
+- [x] Gestión de sesión con JWT (`localStorage` + hook `useAuth`), interceptor Bearer en Axios y protección de `AppLayout`
+- [ ] Usuario autenticado en `NavMenu`, cierre de sesión y vistas de gestión de equipos
 - [ ] Ajustes de perfil de usuario y tablero interactivo con Drag & Drop
 
 ### Instalación local

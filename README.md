@@ -47,7 +47,8 @@ This repository contains the **frontend web client** built with React and TypeSc
 - [x] Password recovery request (`ForgotPasswordView`) and reset views (`NewPasswordView`, `NewPasswordToken`, `NewPasswordForm`)
 - [x] Reset token validation (`validateToken`) and password update mutation (`updatePasswordWithToken`)
 - [x] JWT session handling (`localStorage` + `useAuth` hook), Axios Bearer interceptor, and protected `AppLayout`
-- [ ] Authenticated user display in `NavMenu`, logout flow, and team collaboration views
+- [x] Authenticated user display in `NavMenu`, `userSchema` validation, logout flow, and post-login redirect
+- [ ] Team collaboration views, role-based UI permissions, task notes, and change history
 - [ ] User profile settings and interactive Drag & Drop board
 
 ### Local Installation
@@ -117,7 +118,8 @@ Este repositorio contiene el **cliente web (frontend)** desarrollado con React y
 - [x] Vista de solicitud de recuperación (`ForgotPasswordView`) y vistas de nueva contraseña (`NewPasswordView`, `NewPasswordToken`, `NewPasswordForm`)
 - [x] Validación del token de recuperación (`validateToken`) y mutación para actualizar contraseña (`updatePasswordWithToken`)
 - [x] Gestión de sesión con JWT (`localStorage` + hook `useAuth`), interceptor Bearer en Axios y protección de `AppLayout`
-- [ ] Usuario autenticado en `NavMenu`, cierre de sesión y vistas de gestión de equipos
+- [x] Usuario autenticado en `NavMenu`, validación con `userSchema`, cierre de sesión y redirección tras el login
+- [ ] Vistas de gestión de equipos, permisos en interfaz según el rol, notas en tareas e historial de cambios
 - [ ] Ajustes de perfil de usuario y tablero interactivo con Drag & Drop
 
 ### Instalación local

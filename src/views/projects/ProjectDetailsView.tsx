@@ -1,4 +1,4 @@
-import { Navigate, useNavigate, useParams } from "react-router-dom";
+import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { getProjectById } from "@/api/ProjectAPI";
 import AddTaskModal from "@/components/tasks/AddTaskModal";
@@ -31,11 +31,18 @@ export default function ProjectDetailsView() {
         <nav className="my-5 flex gap-3">
           <button
             type="button"
-            className="bg-emerald-500 hover:bg-emerald-600 px-10 py-3 text-white text-xl font-bold cursor-pointer transition-colors"
+            className="bg-teal-500 hover:bg-teal-600 px-10 py-3 text-white text-xl font-bold cursor-pointer transition-colors"
             onClick={() => navigate(location.pathname + "?newTask=true")}
           >
             Add Task
           </button>
+
+          <Link
+            to={"team"}
+            className="bg-teal-800 hover:bg-teal-900 px-10 py-3 text-white text-xl font-bold cursor-pointer transition-colors"
+          >
+            Collaborators
+          </Link>
         </nav>
         <TaskList tasks={data.tasks} />
 

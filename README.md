@@ -50,7 +50,8 @@ This repository contains the **frontend web client** built with React and TypeSc
 - [x] Authenticated user display in `NavMenu`, `userSchema` validation, logout flow, and post-login redirect
 - [x] Team management view (`ProjectTeamView`), `TeamAPI`, and `AddMemberModal` to search and add collaborators
 - [x] Listing and removing team members (`getProjectTeam`, `removeUserFromProject`) and role-based UI permissions (`isManager`, `canEdit`)
-- [ ] Task notes and status change history
+- [x] Task status change history timeline in `TaskModalDetails` and `updatedBy` Zod schema
+- [ ] Collaborative task notes
 - [ ] User profile settings and interactive Drag & Drop board
 
 ### Local Installation
@@ -123,7 +124,8 @@ Este repositorio contiene el **cliente web (frontend)** desarrollado con React y
 - [x] Usuario autenticado en `NavMenu`, validación con `userSchema`, cierre de sesión y redirección tras el login
 - [x] Vista de gestión de equipo (`ProjectTeamView`), `TeamAPI` y `AddMemberModal` para buscar y añadir colaboradores
 - [x] Listado y eliminación de miembros del equipo (`getProjectTeam`, `removeUserFromProject`) y permisos por rol en interfaz (`isManager`, `canEdit`)
-- [ ] Notas en tareas e historial de cambios de estado
+- [x] Línea temporal del historial de cambios de estado en `TaskModalDetails` y esquema `updatedBy` en Zod
+- [ ] Notas colaborativas en tareas
 - [ ] Ajustes de perfil de usuario y tablero interactivo con Drag & Drop
 
 ### Instalación local

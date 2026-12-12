@@ -108,6 +108,34 @@ export default function TaskModalDetails() {
                     <p className="text-lg text-slate-500 mb-2">
                       Description: {data.description}
                     </p>
+
+                    <div className="space-y-4">
+                      <p className="text-lg text-slate-500 font-semibold mb-4">
+                        Status history
+                      </p>
+
+                      <ul className="relative border-l-2 border-slate-300">
+                        {data.updatedBy.map((activityLog, index) => (
+                          <li key={activityLog._id} className="mb-6 ml-6">
+                            <div className="absolute -left-3 w-6 h-6 bg-slate-500 rounded-full border-4 border-white flex items-center justify-center">
+                              <span className="text-xs text-white">
+                                {index + 1}
+                              </span>
+                            </div>
+                            <div className="text-sm">
+                              <span className="font-bold text-slate-600">
+                                {statusTranslations[activityLog.status]}
+                              </span>{" "}
+                              <span className="text-slate-500">by:</span>{" "}
+                              <span className="text-slate-700">
+                                {activityLog.user.name}
+                              </span>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
                     <div className="my-5 space-y-3">
                       <label className="font-bold">Current Status:</label>
 

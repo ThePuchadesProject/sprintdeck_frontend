@@ -49,7 +49,8 @@ This repository contains the **frontend web client** built with React and TypeSc
 - [x] JWT session handling (`localStorage` + `useAuth` hook), Axios Bearer interceptor, and protected `AppLayout`
 - [x] Authenticated user display in `NavMenu`, `userSchema` validation, logout flow, and post-login redirect
 - [x] Team management view (`ProjectTeamView`), `TeamAPI`, and `AddMemberModal` to search and add collaborators
-- [ ] Listing and removing team members, role-based UI permissions, task notes, and change history
+- [x] Listing and removing team members (`getProjectTeam`, `removeUserFromProject`) and role-based UI permissions (`isManager`, `canEdit`)
+- [ ] Task notes and status change history
 - [ ] User profile settings and interactive Drag & Drop board
 
 ### Local Installation
@@ -121,7 +122,8 @@ Este repositorio contiene el **cliente web (frontend)** desarrollado con React y
 - [x] Gestión de sesión con JWT (`localStorage` + hook `useAuth`), interceptor Bearer en Axios y protección de `AppLayout`
 - [x] Usuario autenticado en `NavMenu`, validación con `userSchema`, cierre de sesión y redirección tras el login
 - [x] Vista de gestión de equipo (`ProjectTeamView`), `TeamAPI` y `AddMemberModal` para buscar y añadir colaboradores
-- [ ] Listado y eliminación de miembros del equipo, permisos por rol en interfaz, notas en tareas e historial de cambios
+- [x] Listado y eliminación de miembros del equipo (`getProjectTeam`, `removeUserFromProject`) y permisos por rol en interfaz (`isManager`, `canEdit`)
+- [ ] Notas en tareas e historial de cambios de estado
 - [ ] Ajustes de perfil de usuario y tablero interactivo con Drag & Drop
 
 ### Instalación local

@@ -5,8 +5,12 @@ import AddTaskModal from "@/components/tasks/AddTaskModal";
 import TaskList from "@/components/tasks/TaskList";
 import EditTaskData from "@/components/tasks/EditTaskData";
 import TaskModalDetails from "@/components/tasks/TaskModalDetails";
+import { useAuth } from "@/hooks/useAuth";
+import { isManager } from "@/utils/policies";
+import { useMemo } from "react";
 
 export default function ProjectDetailsView() {
+  const { data: user, isLoading: authLoading } = useAuth();
   const navigate = useNavigate();
   const params = useParams();
   const projectId = params.projectId!;
@@ -17,10 +21,11 @@ export default function ProjectDetailsView() {
     retry: false,
   });
 
-  if (isLoading) return "Loading...";
-  if (isError) return <Navigate to="/404/" />;
+  const canEdit = useMemo(() => data?.manager === user?._id, [data, user]);
 
-  if (data)
+  if (isLoading && authLoading) return "Loading...";
+  if (isError) return <Navigate to="/404/" />;
+  if (data && user)
     return (
       <>
         <h1 className="text-5xl font-black">{data.projectName}</h1>
@@ -28,23 +33,26 @@ export default function ProjectDetailsView() {
           {data.description}
         </p>
 
-        <nav className="my-5 flex gap-3">
-          <button
-            type="button"
-            className="bg-teal-500 hover:bg-teal-600 px-10 py-3 text-white text-xl font-bold cursor-pointer transition-colors"
-            onClick={() => navigate(location.pathname + "?newTask=true")}
-          >
-            Add Task
-          </button>
+        {isManager(data.manager, user._id) && (
+          <nav className="my-5 flex gap-3">
+            <button
+              type="button"
+              className="bg-teal-500 hover:bg-teal-600 px-10 py-3 text-white text-xl font-bold cursor-pointer transition-colors"
+              onClick={() => navigate(location.pathname + "?newTask=true")}
+            >
+              Add Task
+            </button>
 
-          <Link
-            to={"team"}
-            className="bg-teal-800 hover:bg-teal-900 px-10 py-3 text-white text-xl font-bold cursor-pointer transition-colors"
-          >
-            Collaborators
-          </Link>
-        </nav>
-        <TaskList tasks={data.tasks} />
+            <Link
+              to={"team"}
+              className="bg-teal-800 hover:bg-teal-900 px-10 py-3 text-white text-xl font-bold cursor-pointer transition-colors"
+            >
+              Collaborators
+            </Link>
+          </nav>
+        )}
+
+        <TaskList tasks={data.tasks} canEdit={canEdit} />
 
         <AddTaskModal />
         <EditTaskData />

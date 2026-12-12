@@ -15,9 +15,10 @@ import { toast } from "react-toastify";
 
 type TaskCardProps = {
   task: Task;
+  canEdit: boolean;
 };
 
-export default function TaskCard({ task }: TaskCardProps) {
+export default function TaskCard({ task, canEdit }: TaskCardProps) {
   const navigate = useNavigate();
   const params = useParams();
   const projectId = params.projectId!;
@@ -40,6 +41,7 @@ export default function TaskCard({ task }: TaskCardProps) {
         <button
           type="button"
           className="text-lg sm:text-xl font-bold text-slate-600 text-left break-words cursor-pointer"
+          onClick={() => navigate(location.pathname + `?viewTask=${task._id}`)}
         >
           {task.name}
         </button>
@@ -77,27 +79,32 @@ export default function TaskCard({ task }: TaskCardProps) {
                   View Task
                 </button>
               </MenuItem>
-              <MenuItem>
-                <button
-                  type="button"
-                  className="block w-full text-left px-3 py-1.5 text-sm leading-6 text-gray-900 hover:bg-gray-50 cursor-pointer"
-                  onClick={() =>
-                    navigate(location.pathname + `?editTask=${task._id}`)
-                  }
-                >
-                  Edit Task
-                </button>
-              </MenuItem>
 
-              <MenuItem>
-                <button
-                  type="button"
-                  className="block w-full text-left px-3 py-1.5 text-sm leading-6 text-red-500 hover:bg-gray-50 cursor-pointer"
-                  onClick={() => mutate({ projectId, taskId: task._id })}
-                >
-                  Delete Task
-                </button>
-              </MenuItem>
+              {canEdit && (
+                <>
+                  <MenuItem>
+                    <button
+                      type="button"
+                      className="block w-full text-left px-3 py-1.5 text-sm leading-6 text-gray-900 hover:bg-gray-50 cursor-pointer"
+                      onClick={() =>
+                        navigate(location.pathname + `?editTask=${task._id}`)
+                      }
+                    >
+                      Edit Task
+                    </button>
+                  </MenuItem>
+
+                  <MenuItem>
+                    <button
+                      type="button"
+                      className="block w-full text-left px-3 py-1.5 text-sm leading-6 text-red-500 hover:bg-gray-50 cursor-pointer"
+                      onClick={() => mutate({ projectId, taskId: task._id })}
+                    >
+                      Delete Task
+                    </button>
+                  </MenuItem>
+                </>
+              )}
             </MenuItems>
           </Transition>
         </Menu>

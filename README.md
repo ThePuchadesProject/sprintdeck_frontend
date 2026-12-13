@@ -51,7 +51,7 @@ This repository contains the **frontend web client** built with React and TypeSc
 - [x] Team management view (`ProjectTeamView`), `TeamAPI`, and `AddMemberModal` to search and add collaborators
 - [x] Listing and removing team members (`getProjectTeam`, `removeUserFromProject`) and role-based UI permissions (`isManager`, `canEdit`)
 - [x] Task status change history timeline in `TaskModalDetails` and `updatedBy` Zod schema
-- [ ] Collaborative task notes
+- [x] Collaborative task notes (`NoteAPI`, `NotesPanel`, `AddNoteForm`, and `NoteDetail` with author-only delete)
 - [ ] User profile settings and interactive Drag & Drop board
 
 ### Local Installation
@@ -125,7 +125,7 @@ Este repositorio contiene el **cliente web (frontend)** desarrollado con React y
 - [x] Vista de gestión de equipo (`ProjectTeamView`), `TeamAPI` y `AddMemberModal` para buscar y añadir colaboradores
 - [x] Listado y eliminación de miembros del equipo (`getProjectTeam`, `removeUserFromProject`) y permisos por rol en interfaz (`isManager`, `canEdit`)
 - [x] Línea temporal del historial de cambios de estado en `TaskModalDetails` y esquema `updatedBy` en Zod
-- [ ] Notas colaborativas en tareas
+- [x] Notas colaborativas en tareas (`NoteAPI`, `NotesPanel`, `AddNoteForm` y `NoteDetail` con borrado solo para el autor)
 - [ ] Ajustes de perfil de usuario y tablero interactivo con Drag & Drop
 
 ### Instalación local

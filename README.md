@@ -52,7 +52,8 @@ This repository contains the **frontend web client** built with React and TypeSc
 - [x] Listing and removing team members (`getProjectTeam`, `removeUserFromProject`) and role-based UI permissions (`isManager`, `canEdit`)
 - [x] Task status change history timeline in `TaskModalDetails` and `updatedBy` Zod schema
 - [x] Collaborative task notes (`NoteAPI`, `NotesPanel`, `AddNoteForm`, and `NoteDetail` with author-only delete)
-- [ ] User profile settings and interactive Drag & Drop board
+- [x] User profile settings (`ProfileLayout`, `Tabs`, `ProfileView`, `ProfileForm`, `ChangePasswordView`, and `ProfileAPI`)
+- [ ] Password-confirmed project deletion modal, interactive Drag & Drop board, and 404 page
 
 ### Local Installation
 
@@ -126,7 +127,8 @@ Este repositorio contiene el **cliente web (frontend)** desarrollado con React y
 - [x] Listado y eliminación de miembros del equipo (`getProjectTeam`, `removeUserFromProject`) y permisos por rol en interfaz (`isManager`, `canEdit`)
 - [x] Línea temporal del historial de cambios de estado en `TaskModalDetails` y esquema `updatedBy` en Zod
 - [x] Notas colaborativas en tareas (`NoteAPI`, `NotesPanel`, `AddNoteForm` y `NoteDetail` con borrado solo para el autor)
-- [ ] Ajustes de perfil de usuario y tablero interactivo con Drag & Drop
+- [x] Ajustes de perfil de usuario (`ProfileLayout`, `Tabs`, `ProfileView`, `ProfileForm`, `ChangePasswordView` y `ProfileAPI`)
+- [ ] Modal de confirmación con contraseña para eliminar proyectos, tablero Drag & Drop y página 404
 
 ### Instalación local
 

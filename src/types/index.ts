@@ -24,6 +24,7 @@ export type UpdateCurrentUserPasswordForm = Pick<
   Auth,
   "current_password" | "password" | "password_confirmation"
 >;
+export type CheckPasswordForm = Pick<Auth, "password">;
 
 /** Users */
 export const userSchema = authSchema

@@ -29,6 +29,7 @@ const ForgotPasswordView = lazy(
   () => import("@/views/auth/ForgotPasswordView"),
 );
 const NewPasswordView = lazy(() => import("@/views/auth/NewPasswordView"));
+const NotFound = lazy(() => import("@/views/404/NotFound"));
 
 export default function Router() {
   return (
@@ -53,7 +54,10 @@ export default function Router() {
 
             <Route element={<ProfileLayout />}>
               <Route path="/profile" element={<ProfileView />} />
-              <Route path="/profile/password" element={<ChangePasswordView />} />
+              <Route
+                path="/profile/password"
+                element={<ChangePasswordView />}
+              />
             </Route>
           </Route>
 
@@ -70,6 +74,10 @@ export default function Router() {
               element={<ForgotPasswordView />}
             />
             <Route path="/auth/new-password" element={<NewPasswordView />} />
+          </Route>
+
+          <Route element={<AuthLayout />}>
+            <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
       </Suspense>

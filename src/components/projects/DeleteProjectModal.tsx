@@ -86,12 +86,15 @@ export default function DeleteProjectModal() {
               leaveFrom="opacity-100 scale-100"
               leaveTo="opacity-0 scale-95"
             >
-              <DialogPanel className="w-full max-w-4xl transform overflow-hidden rounded-2xl bg-white text-left align-middle shadow-xl transition-all p-16">
-                <DialogTitle as="h3" className="font-black text-4xl  my-5">
+              <DialogPanel className="w-full max-w-4xl transform overflow-hidden rounded-2xl bg-white text-left align-middle shadow-xl transition-all p-6 sm:p-10 lg:p-16">
+                <DialogTitle
+                  as="h3"
+                  className="font-black text-2xl sm:text-4xl my-3 sm:my-5"
+                >
                   Delete Project{" "}
                 </DialogTitle>
 
-                <p className="text-xl font-bold">
+                <p className="text-base sm:text-xl font-bold">
                   Confirm the deletion of the project {""}
                   <span className="text-emerald-600">
                     by entering your password
@@ -99,7 +102,7 @@ export default function DeleteProjectModal() {
                 </p>
 
                 <form
-                  className="mt-10 space-y-5"
+                  className="mt-6 sm:mt-10 space-y-5"
                   onSubmit={handleSubmit(handleForm)}
                   noValidate
                 >

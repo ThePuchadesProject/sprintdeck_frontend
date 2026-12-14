@@ -57,6 +57,7 @@ This repository contains the **frontend web client** built with React and TypeSc
 - [x] Password-confirmed project deletion modal (`DeleteProjectModal`, `checkPassword`, and chained mutations)
 - [x] Interactive Drag & Drop board (`@dnd-kit`) with optimistic updates (`setQueryData`), `getFullProject` schemas, and route-based code splitting
 - [x] Custom 404 Not Found page (`NotFound`) and catch-all route
+- [x] Mobile and desktop responsive UI polish, touch-friendly DnD sensors, and dynamic page titles (`PageTitle`)
 
 ### Local Installation
 
@@ -135,6 +136,7 @@ Este repositorio contiene el **cliente web (frontend)** desarrollado con React y
 - [x] Modal de confirmación con contraseña para eliminar proyectos (`DeleteProjectModal`, `checkPassword` y mutaciones encadenadas)
 - [x] Tablero interactivo Drag & Drop (`@dnd-kit`) con actualizaciones optimistas (`setQueryData`), esquemas `getFullProject` y code splitting por rutas
 - [x] Página 404 personalizada (`NotFound`) y ruta comodín (`*`)
+- [x] Mejoras responsive para móvil y escritorio, sensores táctiles en DnD y títulos de página dinámicos (`PageTitle`)
 
 ### Instalación local
 

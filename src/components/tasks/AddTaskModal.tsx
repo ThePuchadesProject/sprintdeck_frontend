@@ -90,18 +90,21 @@ export default function AddTaskModal() {
                 leaveFrom="opacity-100 scale-100"
                 leaveTo="opacity-0 scale-95"
               >
-                <DialogPanel className="w-full max-w-4xl transform overflow-hidden rounded-2xl bg-white text-left align-middle shadow-xl transition-all p-16">
-                  <DialogTitle as="h3" className="font-black text-4xl  my-5">
+                <DialogPanel className="w-full max-w-4xl transform overflow-hidden rounded-2xl bg-white text-left align-middle shadow-xl transition-all p-6 sm:p-10 lg:p-16">
+                  <DialogTitle
+                    as="h3"
+                    className="font-black text-2xl sm:text-4xl my-3 sm:my-5"
+                  >
                     New Task
                   </DialogTitle>
 
-                  <p className="text-xl font-bold">
+                  <p className="text-base sm:text-xl font-bold">
                     Fill out the form and create {""}
                     <span className="text-emerald-600">a task</span>
                   </p>
 
                   <form
-                    className="mt-10 space-y-3"
+                    className="mt-6 sm:mt-10 space-y-3"
                     onSubmit={handleSubmit(handleCreateTask)}
                     noValidate
                   >

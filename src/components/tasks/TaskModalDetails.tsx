@@ -93,27 +93,38 @@ export default function TaskModalDetails() {
                   leaveFrom="opacity-100 scale-100"
                   leaveTo="opacity-0 scale-95"
                 >
-                  <DialogPanel className="w-full max-w-4xl transform overflow-hidden rounded-2xl bg-white text-left align-middle shadow-xl transition-all p-16">
-                    <p className="text-sm text-slate-400">
+                  <DialogPanel className="relative w-full max-w-4xl transform overflow-hidden rounded-2xl bg-white text-left align-middle shadow-xl transition-all p-6 sm:p-10 lg:p-16">
+                    <button
+                      type="button"
+                      aria-label="Close modal"
+                      onClick={() =>
+                        navigate(location.pathname, { replace: true })
+                      }
+                      className="absolute right-4 top-4 sm:right-6 sm:top-6 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 cursor-pointer transition-colors"
+                    >
+                      <span className="text-xl leading-none font-bold">×</span>
+                    </button>
+
+                    <p className="text-xs sm:text-sm text-slate-400 pr-8">
                       Added on: {formatDate(data.createdAt)}
                     </p>
-                    <p className="text-sm text-slate-400">
+                    <p className="text-xs sm:text-sm text-slate-400 pr-8">
                       Last update: {formatDate(data.updatedAt)}
                     </p>
                     <DialogTitle
                       as="h3"
-                      className="font-black text-4xl text-slate-600 my-5"
+                      className="font-black text-2xl sm:text-4xl text-slate-600 my-4 sm:my-5 break-words"
                     >
                       {data.name}
                     </DialogTitle>
-                    <p className="text-lg text-slate-500 mb-2">
+                    <p className="text-base sm:text-lg text-slate-500 mb-2 break-words">
                       Description: {data.description}
                     </p>
 
                     <div className="space-y-4">
                       {data.updatedBy.length ? (
                         <>
-                          <p className="font-bold text-2xl text-slate-600 my-5">
+                          <p className="font-bold text-xl sm:text-2xl text-slate-600 my-4 sm:my-5">
                             Status history
                           </p>
 

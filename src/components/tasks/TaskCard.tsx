@@ -46,16 +46,20 @@ export default function TaskCard({ task, canEdit }: TaskCardProps) {
 
   return (
     <li
-      className="p-4 sm:p-5 bg-white border border-slate-300 flex justify-between items-start gap-3"
+      className="p-4 xl:p-3.5 2xl:p-4 bg-white border border-slate-200 rounded-lg shadow-sm hover:border-slate-300 hover:shadow-md transition-all flex justify-between items-start gap-2.5 cursor-grab active:cursor-grabbing"
       {...listeners}
       {...attributes}
       ref={setNodeRef}
       style={style}
     >
-      <div className="min-w-0 flex-1 flex flex-col gap-y-3 sm:gap-y-4">
-        <p className="text-lg sm:text-xl font-bold text-slate-600 text-left break-words cursor-pointer">
+      <div className="min-w-0 flex-1 flex flex-col gap-y-2 sm:gap-y-4">
+        <button
+          type="button"
+          className="text-lg sm:text-xl font-bold text-slate-600 text-left break-words cursor-pointer hover:underline"
+          onClick={() => navigate(location.pathname + `?viewTask=${task._id}`)}
+        >
           {task.name}
-        </p>
+        </button>
         <p className="text-sm sm:text-base text-slate-500 break-words">
           {task.description}
         </p>

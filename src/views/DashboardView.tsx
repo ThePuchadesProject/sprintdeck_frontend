@@ -31,14 +31,14 @@ export default function DashboardView() {
   if (data && user)
     return (
       <>
-        <h1 className="text-5xl font-black">My Projects</h1>
-        <p className="text-2xl font-light text-gray-500 mt-5">
+        <h1 className="text-3xl sm:text-5xl font-black">My Projects</h1>
+        <p className="text-lg sm:text-2xl font-light text-gray-500 mt-3 sm:mt-5">
           Manage and administer your projects
         </p>
 
         <nav className="my-5">
           <Link
-            className="bg-emerald-500 hover:bg-emerald-600 px-10 py-3 text-white text-xl font-bold cursor-pointer transition-colors"
+            className="inline-block bg-emerald-500 hover:bg-emerald-600 px-6 sm:px-10 py-3 text-white text-base sm:text-xl font-bold cursor-pointer transition-colors"
             to="/projects/create"
           >
             New Project
@@ -53,7 +53,7 @@ export default function DashboardView() {
             {data.map((project) => (
               <li
                 key={project._id}
-                className="flex justify-between gap-x-6 px-5 py-10"
+                className="flex justify-between gap-x-6 px-5 py-8 sm:py-10 hover:bg-gray-50/70 transition-colors"
               >
                 <div className="flex min-w-0 gap-x-4">
                   <div className="min-w-0 flex-auto space-y-2">
@@ -71,7 +71,7 @@ export default function DashboardView() {
 
                     <Link
                       to={`/projects/${project._id}`}
-                      className="text-gray-600 cursor-pointer hover:underline text-3xl font-bold"
+                      className="text-gray-600 cursor-pointer hover:underline text-2xl sm:text-3xl font-bold break-words"
                     >
                       {project.projectName}
                     </Link>

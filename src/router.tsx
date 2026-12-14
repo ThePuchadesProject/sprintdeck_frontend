@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import AppLayout from "@/layouts/AppLayout";
 import AuthLayout from "@/layouts/AuthLayout";
 import ProfileLayout from "@/layouts/ProfileLayout";
+import PageTitle from "@/components/PageTitle";
 
 const DashboardView = lazy(() => import("@/views/DashboardView"));
 const CreateProjectView = lazy(
@@ -34,6 +35,7 @@ const NotFound = lazy(() => import("@/views/404/NotFound"));
 export default function Router() {
   return (
     <BrowserRouter>
+      <PageTitle />
       <Suspense fallback={<p className="text-center py-10">Loading...</p>}>
         <Routes>
           <Route element={<AppLayout />}>

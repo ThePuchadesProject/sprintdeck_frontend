@@ -35,14 +35,14 @@ export default function CreateProjectView() {
 
   return (
     <>
-      <h1 className="text-5xl font-black">Create project</h1>
-      <p className="text-2xl font-light text-gray-500 mt-5">
+      <h1 className="text-3xl sm:text-5xl font-black">Create project</h1>
+      <p className="text-lg sm:text-2xl font-light text-gray-500 mt-3 sm:mt-5">
         Fill out the following form to create a project
       </p>
 
       <nav className="my-5">
         <Link
-          className="bg-emerald-500 hover:bg-emerald-600 px-10 py-3 text-white text-xl font-bold cursor-pointer transition-colors"
+          className="inline-block bg-emerald-500 hover:bg-emerald-600 px-6 sm:px-10 py-3 text-white text-base sm:text-xl font-bold cursor-pointer transition-colors"
           to="/"
         >
           Return to Projects
@@ -51,7 +51,7 @@ export default function CreateProjectView() {
 
       <div className="max-w-3xl mx-auto">
         <form
-          className="mt-10 bg-white shadow-lg p-10 rounded-lg"
+          className="mt-6 sm:mt-10 bg-white shadow-lg p-6 sm:p-10 rounded-lg"
           onSubmit={handleSubmit(handleForm)}
           noValidate
         >

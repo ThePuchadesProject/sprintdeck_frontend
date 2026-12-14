@@ -34,9 +34,9 @@ export default function NoteDetail({ note }: NoteDetailProps) {
 
   if (data)
     return (
-      <div className="p-3 flex justify-between items-center">
-        <div>
-          <p>
+      <div className="p-3 flex justify-between items-start sm:items-center gap-3">
+        <div className="min-w-0 flex-1">
+          <p className="text-sm sm:text-base break-words">
             {note.content} by:{" "}
             <span className="font-bold">{note.createdBy.name}</span>
           </p>
@@ -46,7 +46,7 @@ export default function NoteDetail({ note }: NoteDetailProps) {
         {canDelete && (
           <button
             type="button"
-            className="bg-red-400 hover:bg-red-500 p-2 text-xs text-white font-bold cursor-pointer transition-colors"
+            className="shrink-0 bg-red-400 hover:bg-red-500 p-2 text-xs text-white font-bold cursor-pointer transition-colors"
             onClick={() => mutate({ projectId, taskId, noteId: note._id })}
           >
             Remove

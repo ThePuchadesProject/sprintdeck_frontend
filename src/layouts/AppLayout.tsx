@@ -16,9 +16,9 @@ export default function AppLayout() {
 
   if (data)
     return (
-      <>
+      <div className="min-h-screen flex flex-col">
         <header className="bg-zinc-900 py-5">
-          <div className="max-w-screen-2xl mx-auto flex flex-col lg:flex-row justify-between items-center">
+          <div className="max-w-screen-2xl mx-auto px-5 flex flex-col lg:flex-row justify-between items-center gap-4">
             <div className="w-64">
               <Link to="/">
                 <Logo />
@@ -29,18 +29,18 @@ export default function AppLayout() {
           </div>
         </header>
 
-        <section className="max-w-screen-2xl mx-auto mt-10 p-5">
+        <section className="flex-1 w-full max-w-screen-2xl mx-auto mt-6 sm:mt-10 p-5">
           <Outlet />
         </section>
 
-        <footer className="py-5">
-          <p className="text-center">
+        <footer className="py-5 border-t border-gray-200/70">
+          <p className="text-center text-sm text-gray-500">
             © {new Date().getFullYear()} SprintDeck - The Puchades Project. All
             rights reserved
           </p>
         </footer>
 
         <ToastContainer pauseOnHover={false} pauseOnFocusLoss={false} />
-      </>
+      </div>
     );
 }

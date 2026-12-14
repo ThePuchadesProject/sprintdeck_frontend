@@ -1,4 +1,11 @@
-import { DndContext, type DragEndEvent } from "@dnd-kit/core";
+import {
+  DndContext,
+  MouseSensor,
+  TouchSensor,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from "@dnd-kit/core";
 import type { Project, TaskProject, TaskStatus } from "@/types/index";
 import TaskCard from "./TaskCard";
 import { statusTranslations } from "@/locales/en";
@@ -37,6 +44,14 @@ export default function TaskList({ tasks, canEdit }: TaskListProps) {
   const params = useParams();
   const projectId = params.projectId!;
   const queryClient = useQueryClient();
+
+  const mouseSensor = useSensor(MouseSensor, {
+    activationConstraint: { distance: 8 },
+  });
+  const touchSensor = useSensor(TouchSensor, {
+    activationConstraint: { delay: 250, tolerance: 5 },
+  });
+  const sensors = useSensors(mouseSensor, touchSensor);
 
   const { mutate } = useMutation({
     mutationFn: updateStatus,
@@ -80,19 +95,25 @@ export default function TaskList({ tasks, canEdit }: TaskListProps) {
     <>
       <h2 className="text-3xl sm:text-5xl font-black my-6 sm:my-10">Tasks</h2>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 pb-32">
-        <DndContext onDragEnd={handleDragEnd}>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 md:gap-4 2xl:gap-5 pb-16 sm:pb-24 items-start">
+        <DndContext sensors={sensors} onDragEnd={handleDragEnd}>
           {Object.entries(groupedTasks).map(([status, tasks]) => (
-            <div key={status} className="min-w-0">
+            <div
+              key={status}
+              className="min-w-0 bg-slate-200/60 border border-slate-200 rounded-xl p-3.5 xl:p-3 2xl:p-4 flex flex-col"
+            >
               <h3
-                className={`capitalize text-lg sm:text-xl font-light border border-slate-300 bg-white p-3 border-t-8 ${statusStyles[status]}`}
+                className={`flex items-center justify-between gap-2 capitalize text-base xl:text-sm 2xl:text-lg font-bold text-slate-700 border border-slate-200 rounded-lg bg-white px-3 py-2.5 border-t-4 shadow-sm ${statusStyles[status]}`}
               >
-                {statusTranslations[status]}
+                <span className="truncate">{statusTranslations[status]}</span>
+                <span className="shrink-0 text-xs font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">
+                  {tasks.length}
+                </span>
               </h3>
               <DropTask status={status} />
-              <ul className="mt-4 sm:mt-5 space-y-4 sm:space-y-5">
+              <ul className="mt-3 sm:mt-4 space-y-3 sm:space-y-4">
                 {tasks.length === 0 ? (
-                  <li className="text-gray-500 text-center pt-3">
+                  <li className="text-sm text-gray-500 text-center py-4">
                     There are no tasks
                   </li>
                 ) : (

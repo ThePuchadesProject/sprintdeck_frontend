@@ -42,15 +42,15 @@ export default function ProjectTeamView() {
   if (data)
     return (
       <>
-        <h1 className="text-5xl font-black">Manage Team</h1>
-        <p className="text-2xl font-light text-gray-500 mt-5">
+        <h1 className="text-3xl sm:text-5xl font-black">Manage Team</h1>
+        <p className="text-lg sm:text-2xl font-light text-gray-500 mt-3 sm:mt-5">
           Manage the work team for this project
         </p>
 
-        <nav className="my-5 flex gap-3">
+        <nav className="my-5 flex flex-col sm:flex-row gap-3">
           <button
             type="button"
-            className="bg-lime-600 hover:bg-lime-700 px-10 py-3 text-white text-xl font-bold cursor-pointer transition-colors"
+            className="bg-lime-600 hover:bg-lime-700 px-6 sm:px-10 py-3 text-white text-base sm:text-xl font-bold cursor-pointer transition-colors text-center"
             onClick={() => navigate(location.pathname + "?addMember=true")}
           >
             Add Collaborator
@@ -58,13 +58,15 @@ export default function ProjectTeamView() {
 
           <Link
             to={`/projects/${projectId}`}
-            className="bg-lime-300 hover:bg-lime-400 px-10 py-3 text-black text-xl font-bold cursor-pointer transition-colors"
+            className="bg-lime-300 hover:bg-lime-400 px-6 sm:px-10 py-3 text-black text-base sm:text-xl font-bold cursor-pointer transition-colors text-center"
           >
             Return to Project
           </Link>
         </nav>
 
-        <h2 className="text-5xl font-black my-10">Current members</h2>
+        <h2 className="text-2xl sm:text-5xl font-black my-6 sm:my-10">
+          Current members
+        </h2>
         {data.length ? (
           <ul
             role="list"

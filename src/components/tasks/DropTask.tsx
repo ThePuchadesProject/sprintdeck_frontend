@@ -15,7 +15,7 @@ export default function DropTask({ status }: DropTaskProps) {
     <div
       style={style}
       ref={setNodeRef}
-      className="text-xs font-semibold uppercase p-2 border border-dashed border-slate-500 mt-5 grid place-content-center text-slate-500"
+      className="text-xs font-semibold uppercase p-2.5 border border-dashed border-slate-400 bg-white/60 rounded-lg mt-3 grid place-content-center text-slate-500"
     >
       Drop task here
     </div>

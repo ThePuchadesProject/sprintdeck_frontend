@@ -20,8 +20,9 @@ This repository contains the **frontend web client** built with React and TypeSc
 - **TypeScript** — Static typing for safer development
 - **Vite** — Fast build tool and development server
 - **Tailwind CSS** — Utility-first CSS framework for styling
-- **React Router DOM** — Client-side routing and nested layouts
+- **React Router DOM** — Client-side routing, nested layouts, and lazy-loaded routes
 - **TanStack Query (React Query + DevTools)** — Server state management, caching, and asynchronous mutations
+- **@dnd-kit/core** — Accessible Drag & Drop toolkit for the Kanban board
 - **React Hook Form** — Form state management and input validation
 - **Zod** — Schema definition and TypeScript type inference
 - **Axios** — HTTP client for communicating with the REST API
@@ -54,7 +55,8 @@ This repository contains the **frontend web client** built with React and TypeSc
 - [x] Collaborative task notes (`NoteAPI`, `NotesPanel`, `AddNoteForm`, and `NoteDetail` with author-only delete)
 - [x] User profile settings (`ProfileLayout`, `Tabs`, `ProfileView`, `ProfileForm`, `ChangePasswordView`, and `ProfileAPI`)
 - [x] Password-confirmed project deletion modal (`DeleteProjectModal`, `checkPassword`, and chained mutations)
-- [ ] Interactive Drag & Drop board (`@dnd-kit`) with optimistic updates and 404 page
+- [x] Interactive Drag & Drop board (`@dnd-kit`) with optimistic updates (`setQueryData`), `getFullProject` schemas, and route-based code splitting
+- [ ] Custom 404 Not Found page and final UI polish
 
 ### Local Installation
 
@@ -96,8 +98,9 @@ Este repositorio contiene el **cliente web (frontend)** desarrollado con React y
 - **TypeScript** — Tipado estático durante el desarrollo
 - **Vite** — Empaquetador y servidor de desarrollo rápido
 - **Tailwind CSS** — Framework CSS de utilidades para el diseño
-- **React Router DOM** — Enrutamiento en el cliente y layouts anidados
+- **React Router DOM** — Enrutamiento en el cliente, layouts anidados y carga diferida de rutas
 - **TanStack Query (React Query + DevTools)** — Gestión del estado del servidor, caché y mutaciones asíncronas
+- **@dnd-kit/core** — Librería de Drag & Drop accesible para el tablero Kanban
 - **React Hook Form** — Gestión y validación de formularios
 - **Zod** — Definición de esquemas e inferencia de tipos TypeScript
 - **Axios** — Cliente HTTP para las peticiones a la API REST
@@ -130,7 +133,8 @@ Este repositorio contiene el **cliente web (frontend)** desarrollado con React y
 - [x] Notas colaborativas en tareas (`NoteAPI`, `NotesPanel`, `AddNoteForm` y `NoteDetail` con borrado solo para el autor)
 - [x] Ajustes de perfil de usuario (`ProfileLayout`, `Tabs`, `ProfileView`, `ProfileForm`, `ChangePasswordView` y `ProfileAPI`)
 - [x] Modal de confirmación con contraseña para eliminar proyectos (`DeleteProjectModal`, `checkPassword` y mutaciones encadenadas)
-- [ ] Tablero interactivo Drag & Drop (`@dnd-kit`) con actualizaciones optimistas y página 404
+- [x] Tablero interactivo Drag & Drop (`@dnd-kit`) con actualizaciones optimistas (`setQueryData`), esquemas `getFullProject` y code splitting por rutas
+- [ ] Página 404 personalizada y ajustes finales
 
 ### Instalación local
 

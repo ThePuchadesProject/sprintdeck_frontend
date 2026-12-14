@@ -70,7 +70,15 @@ export const taskSchema = z.object({
   createdAt: z.string(),
   updatedAt: z.string(),
 });
+export const taskProjectSchema = taskSchema.pick({
+  _id: true,
+  name: true,
+  description: true,
+  status: true,
+});
+
 export type Task = z.infer<typeof taskSchema>;
+export type TaskProject = z.infer<typeof taskProjectSchema>;
 export type TaskFormData = Pick<Task, "name" | "description">;
 
 /** Projects */
@@ -80,6 +88,8 @@ export const projectSchema = z.object({
   clientName: z.string(),
   description: z.string(),
   manager: userSchema.shape._id,
+  tasks: z.array(taskProjectSchema),
+  team: z.array(z.string()),
 });
 
 export const dashboardProjectSchema = z.array(
@@ -91,6 +101,12 @@ export const dashboardProjectSchema = z.array(
     manager: true,
   }),
 );
+
+export const editProjectSchema = projectSchema.pick({
+  projectName: true,
+  clientName: true,
+  description: true,
+});
 
 export type Project = z.infer<typeof projectSchema>;
 export type ProjectFormData = Pick<

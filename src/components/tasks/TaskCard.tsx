@@ -8,17 +8,22 @@ import {
 } from "@headlessui/react";
 import { EllipsisVerticalIcon } from "@heroicons/react/20/solid";
 import { useNavigate, useParams } from "react-router-dom";
-import type { Task } from "@/types/index";
+import type { TaskProject } from "@/types/index";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { deleteTask } from "@/api/TaskAPI";
 import { toast } from "react-toastify";
+import { useDraggable } from "@dnd-kit/core";
 
 type TaskCardProps = {
-  task: Task;
+  task: TaskProject;
   canEdit: boolean;
 };
 
 export default function TaskCard({ task, canEdit }: TaskCardProps) {
+  const { attributes, listeners, setNodeRef, transform } = useDraggable({
+    id: task._id,
+  });
+
   const navigate = useNavigate();
   const params = useParams();
   const projectId = params.projectId!;
@@ -35,21 +40,30 @@ export default function TaskCard({ task, canEdit }: TaskCardProps) {
     },
   });
 
+  const style = transform
+    ? { transform: `translate3d(${transform.x}px, ${transform.y}px, 0)` }
+    : undefined;
+
   return (
-    <li className="p-4 sm:p-5 bg-white border border-slate-300 flex justify-between items-start gap-3">
+    <li
+      className="p-4 sm:p-5 bg-white border border-slate-300 flex justify-between items-start gap-3"
+      {...listeners}
+      {...attributes}
+      ref={setNodeRef}
+      style={style}
+    >
       <div className="min-w-0 flex-1 flex flex-col gap-y-3 sm:gap-y-4">
-        <button
-          type="button"
-          className="text-lg sm:text-xl font-bold text-slate-600 text-left break-words cursor-pointer"
-          onClick={() => navigate(location.pathname + `?viewTask=${task._id}`)}
-        >
+        <p className="text-lg sm:text-xl font-bold text-slate-600 text-left break-words cursor-pointer">
           {task.name}
-        </button>
+        </p>
         <p className="text-sm sm:text-base text-slate-500 break-words">
           {task.description}
         </p>
       </div>
-      <div className="flex shrink-0 gap-x-6">
+      <div
+        className="flex shrink-0 gap-x-6"
+        onPointerDown={(e) => e.stopPropagation()}
+      >
         <Menu as="div" className="relative flex-none">
           <MenuButton className="-m-2.5 block p-2.5 text-gray-500 hover:text-gray-900 cursor-pointer">
             <span className="sr-only">options</span>

@@ -145,8 +145,10 @@ export default function TaskModalDetails() {
                       <label className="font-bold">Current Status:</label>
 
                       <select
-                        className="w-full p-3 bg-white border-gray-300"
-                        defaultValue={data.status}
+                        name=""
+                        id=""
+                        className="w-full p-3 bg-white border border-gray-300 rounded-md"
+                        value={data.status}
                         onChange={handleChange}
                       >
                         {Object.entries(statusTranslations).map(

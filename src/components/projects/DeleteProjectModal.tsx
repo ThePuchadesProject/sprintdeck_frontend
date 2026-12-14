@@ -29,10 +29,16 @@ export default function DeleteProjectModal() {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm({ defaultValues: initialValues });
 
   const queryClient = useQueryClient();
+
+  const handleClose = () => {
+    reset();
+    navigate(location.pathname, { replace: true });
+  };
 
   const checkUserPasswordMutation = useMutation({
     mutationFn: checkPassword,
@@ -47,7 +53,7 @@ export default function DeleteProjectModal() {
     onSuccess: (data) => {
       toast.success(data);
       queryClient.invalidateQueries({ queryKey: ["projects"] });
-      navigate(location.pathname, { replace: true });
+      handleClose();
     },
   });
 
@@ -58,11 +64,7 @@ export default function DeleteProjectModal() {
 
   return (
     <Transition appear show={show} as={Fragment}>
-      <Dialog
-        as="div"
-        className="relative z-10"
-        onClose={() => navigate(location.pathname, { replace: true })}
-      >
+      <Dialog as="div" className="relative z-10" onClose={handleClose}>
         <TransitionChild
           as={Fragment}
           enter="ease-out duration-300"
